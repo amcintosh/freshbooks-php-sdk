@@ -2821,6 +2821,11 @@ Search.appendIndex(
             "summary": "Services\u0020represent\u0020things\u0020that\u0020a\u0020business\u0020offers\u0020to\u0020clients.\u0020Services\u0020are\u0020added\u0020to\u0020projects\nto\u0020to\u0020allow\u0020tracking\u0020of\u0020time\u0020entries\u0020by\u0020type\u0020of\u0020work.",
             "url": "classes/amcintosh-FreshBooks-Model-Service.html"
         },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Service\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-Service.html#method___construct"
+        },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\Service\u003A\u003A\u0024id",
             "name": "id",
             "summary": "",
