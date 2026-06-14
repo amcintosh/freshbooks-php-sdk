@@ -4,11 +4,8 @@ declare(strict_types=1);
 
 namespace amcintosh\FreshBooks\Model;
 
-use Spatie\DataTransferObject\Attributes\MapFrom;
-use Spatie\DataTransferObject\Attributes\MapTo;
-use Spatie\DataTransferObject\Caster;
-use Spatie\DataTransferObject\DataTransferObject;
 use amcintosh\FreshBooks\Model\DataModel;
+use amcintosh\FreshBooks\Util;
 
 /**
  * Attached receipt image details for an expense.
@@ -19,7 +16,7 @@ use amcintosh\FreshBooks\Model\DataModel;
  * @package amcintosh\FreshBooks\Model
  * @link https://www.freshbooks.com/api/expense-attachments
  */
-class ExpenseAttachment extends DataTransferObject implements DataModel
+class ExpenseAttachment implements DataModel
 {
     public const RESPONSE_FIELD = 'expense';
 
@@ -31,7 +28,6 @@ class ExpenseAttachment extends DataTransferObject implements DataModel
     /**
      * @var int Duplicate of id
      */
-    #[MapFrom('attachmentid')]
     public ?int $attachmentId;
 
     /**
@@ -42,9 +38,15 @@ class ExpenseAttachment extends DataTransferObject implements DataModel
     /**
      * @var string Type of the attachment.
      */
-    #[MapFrom('media_type')]
-    #[MapTo('media_type')]
     public ?string $mediaType;
+
+    public function __construct(array $data = [])
+    {
+        $this->id = $data['id'] ?? null;
+        $this->attachmentId = $data['attachmentid'] ?? null;
+        $this->jwt = $data['jwt'] ?? null;
+        $this->mediaType = $data['media_type'] ?? null;
+    }
 
     /**
      * Get the data as an array to POST or PUT to FreshBooks, removing any read-only fields.
@@ -53,15 +55,10 @@ class ExpenseAttachment extends DataTransferObject implements DataModel
      */
     public function getContent(): array
     {
-        $data = $this
-            ->except('id')
-            ->except('attachmentId')
-            ->toArray();
-        foreach ($data as $key => $value) {
-            if (is_null($value)) {
-                unset($data[$key]);
-            }
-        }
+        $data = array();
+        Util::convertContent($data, 'jwt', $this->jwt);
+        Util::convertContent($data, 'media_type', $this->mediaType);
+
         return $data;
     }
 }
