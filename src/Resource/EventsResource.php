@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace amcintosh\FreshBooks\Resource;
 
-use Http\Client\HttpClient;
 use Spatie\DataTransferObject\DataTransferObject;
-use amcintosh\FreshBooks\Builder\IncludesBuilder;
 use amcintosh\FreshBooks\Exception\FreshBooksException;
-use amcintosh\FreshBooks\Exception\FreshBooksNotImplementedException;
-use amcintosh\FreshBooks\Model\VisState;
+use amcintosh\FreshBooks\Model\DataModel;
+use amcintosh\FreshBooks\Model\DataModelList;
 
 /**
  * Resource for calls to /events endpoints.
@@ -61,9 +59,9 @@ class EventsResource extends AccountingResource
      *
      * @param  string $accountId The alpha-numeric account id
      * @param  int $resourceId Id of the resource to update
-     * @return DataTransferObject Model of the updated resource's response data.
+     * @return DataModel|DataTransferObject Model of the updated resource's response data.
      */
-    public function resendVerification(string $accountId, int $resourceId): DataTransferObject
+    public function resendVerification(string $accountId, int $resourceId): DataModel|DataTransferObject
     {
         $data = array($this->singleModel::RESPONSE_FIELD => array("resend" => true));
         $result = $this->makeRequest(self::PUT, $this->getUrl($accountId, $resourceId), $data);
@@ -76,13 +74,13 @@ class EventsResource extends AccountingResource
      * @param  string $accountId The alpha-numeric account id
      * @param  int $resourceId Id of the resource to update
      * @param  string The string verifier received by the webhook callback URI
-     * @return DataTransferObject Model of the updated resource's response data.
+     * @return DataModel|DataTransferObject Model of the updated resource's response data.
      */
     public function verify(
         string $accountId,
         int $resourceId,
         string $verifier,
-    ): DataTransferObject {
+    ): DataModel|DataTransferObject {
         $data = array($this->singleModel::RESPONSE_FIELD => array("verifier" => $verifier));
         $result = $this->makeRequest(self::PUT, $this->getUrl($accountId, $resourceId), $data);
         return new $this->singleModel($result[$this->singleModel::RESPONSE_FIELD]);

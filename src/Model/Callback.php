@@ -5,13 +5,8 @@ declare(strict_types=1);
 namespace amcintosh\FreshBooks\Model;
 
 use DateTimeImmutable;
-use Spatie\DataTransferObject\Attributes\CastWith;
-use Spatie\DataTransferObject\Attributes\MapFrom;
-use Spatie\DataTransferObject\Attributes\MapTo;
-use Spatie\DataTransferObject\Caster;
-use Spatie\DataTransferObject\DataTransferObject;
-use amcintosh\FreshBooks\Model\Caster\ISODateTimeImmutableCaster;
 use amcintosh\FreshBooks\Model\DataModel;
+use amcintosh\FreshBooks\Util;
 
 /**
  * Webhook callback subscription model.
@@ -19,14 +14,13 @@ use amcintosh\FreshBooks\Model\DataModel;
  * @package amcintosh\FreshBooks\Model
  * @link https://www.freshbooks.com/api/webhooks
  */
-class Callback extends DataTransferObject implements DataModel
+class Callback implements DataModel
 {
     public const RESPONSE_FIELD = 'callback';
 
     /**
      * @var int Get the unique identifier of this callback within this business.
      */
-    #[MapFrom('callbackid')]
     public ?int $callbackId;
 
     /**
@@ -37,8 +31,6 @@ class Callback extends DataTransferObject implements DataModel
     /**
      * @var DateTimeImmutable The time of last modification.
      */
-    #[MapFrom('updated_at')]
-    #[CastWith(ISODateTimeImmutableCaster::class)]
     public ?DateTimeImmutable $updatedAt;
 
     /**
@@ -51,6 +43,18 @@ class Callback extends DataTransferObject implements DataModel
      */
     public ?bool $verified;
 
+    public function __construct(array $data = [])
+    {
+        $this->callbackId = $data['callbackid'] ?? null;
+        $this->event = $data['event'] ?? null;
+        $this->updatedAt = isset($data['updated_at']) ? new DateTimeImmutable($data['updated_at']) : null;
+        if (isset($data['updated_at'])) {
+            $this->updatedAt = Util::getProjectDateTimeFromISO($data['updated_at']);
+        }
+        $this->uri = $data['uri'] ?? null;
+        $this->verified = $data['verified'] ?? null;
+    }
+
     /**
      * Get the data as an array to POST or PUT to FreshBooks, removing any read-only fields.
      *
@@ -58,16 +62,9 @@ class Callback extends DataTransferObject implements DataModel
      */
     public function getContent(): array
     {
-        $data = $this
-            ->except('callbackId')
-            ->except('updatedAt')
-            ->except('verified')
-            ->toArray();
-        foreach ($data as $key => $value) {
-            if (is_null($value)) {
-                unset($data[$key]);
-            }
-        }
+        $data = array();
+        Util::convertContent($data, 'event', $this->event);
+        Util::convertContent($data, 'uri', $this->uri);
         return $data;
     }
 }
