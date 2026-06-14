@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace amcintosh\FreshBooks\Resource;
 
 use Http\Client\HttpClient;
-use Spatie\DataTransferObject\DataTransferObject;
 use amcintosh\FreshBooks\Builder\IncludesBuilder;
 use amcintosh\FreshBooks\Exception\FreshBooksException;
 use amcintosh\FreshBooks\Model\DataModel;
@@ -122,13 +121,13 @@ class ProjectResource extends BaseResource
      *
      * @param  int $businessId The business id
      * @param  int $resourceId Id of the resource to return
-     * @return DataModel|DataTransferObject The result model
+     * @return DataModel The result model
      */
     public function get(
         int $businessId,
         int $resourceId,
         ?IncludesBuilder $includes = null
-    ): DataModel|DataTransferObject {
+    ): DataModel {
         $url = $this->getUrl($businessId, $resourceId) . $this->buildQueryString([$includes]);
         $result = $this->makeRequest(self::GET, $url);
         return new $this->singleModel($result[$this->singleModel::RESPONSE_FIELD]);
@@ -139,9 +138,9 @@ class ProjectResource extends BaseResource
      *
      * @param  int $businessId The business id
      * @param  array $builders (Optional) List of builder objects for filters, pagination, etc.
-     * @return DataModelList|DataTransferObject The list result model
+     * @return DataModelList The list result model
      */
-    public function list(int $businessId, ?array $builders = null): DataModelList|DataTransferObject
+    public function list(int $businessId, ?array $builders = null): DataModelList
     {
         $url = $this->getUrl($businessId, isList: true) . $this->buildQueryString($builders);
         $result = $this->makeRequest(self::GET, $url);
@@ -154,14 +153,14 @@ class ProjectResource extends BaseResource
      * @param  int $businessId The business id
      * @param  DataModel $model (Optional) The model to create
      * @param  array $data (Optional) The data to create the model with
-     * @return DataModel|DataTransferObject Model of the new resource's response data.
+     * @return DataModel Model of the new resource's response data.
      */
     public function create(
         int $businessId,
         ?DataModel $model = null,
         ?array $data = null,
         ?IncludesBuilder $includes = null
-    ): DataModel|DataTransferObject {
+    ): DataModel {
         if (!is_null($model)) {
             $data = $model->getContent();
         }
@@ -178,7 +177,7 @@ class ProjectResource extends BaseResource
      * @param  int $resourceId Id of the resource to update
      * @param  DataModel $model (Optional) The model to update
      * @param  array $data (Optional) The data to update the model with
-     * @return DataModel|DataTransferObject Model of the updated resource's response data.
+     * @return DataModel Model of the updated resource's response data.
      */
     public function update(
         int $businessId,
@@ -186,7 +185,7 @@ class ProjectResource extends BaseResource
         ?DataModel $model = null,
         ?array $data = null,
         ?IncludesBuilder $includes = null
-    ): DataModel|DataTransferObject {
+    ): DataModel {
         if (!is_null($model)) {
             $data = $model->getContent();
         }

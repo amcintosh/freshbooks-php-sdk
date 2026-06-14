@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace amcintosh\FreshBooks\Resource;
 
 use Http\Client\HttpClient;
-use Spatie\DataTransferObject\DataTransferObject;
 use amcintosh\FreshBooks\Builder\IncludesBuilder;
 use amcintosh\FreshBooks\Exception\FreshBooksException;
 use amcintosh\FreshBooks\Exception\FreshBooksNotImplementedException;
@@ -130,13 +129,13 @@ class AccountingResource extends BaseResource
      *
      * @param  string $accountId The alpha-numeric account id
      * @param  int $resourceId Id of the resource to return
-     * @return DataModel|DataTransferObject The result model
+     * @return DataModel The result model
      */
     public function get(
         string $accountId,
         int $resourceId,
         ?IncludesBuilder $includes = null
-    ): DataModel|DataTransferObject|null {
+    ): DataModel {
         $this->rejectMissing('get');
         $url = $this->getUrl($accountId, $resourceId) . $this->buildQueryString([$includes]);
         $result = $this->makeRequest(self::GET, $url);
@@ -148,9 +147,9 @@ class AccountingResource extends BaseResource
      *
      * @param  string $accountId The alpha-numeric account id
      * @param  array $builders (Optional) List of builder objects for filters, pagination, etc.
-     * @return DataModelList|DataTransferObject The list result model
+     * @return DataModelList The list result model
      */
-    public function list(string $accountId, ?array $builders = null): DataModelList|DataTransferObject
+    public function list(string $accountId, ?array $builders = null): DataModelList
     {
         $this->rejectMissing('list');
         $url = $this->getUrl($accountId) . $this->buildQueryString($builders);
@@ -164,14 +163,14 @@ class AccountingResource extends BaseResource
      * @param  string $accountId The alpha-numeric account id
      * @param  ?DataModel $model (Optional) The model to create
      * @param  array $data (Optional) The data to create the model with
-     * @return DataModel|DataTransferObject Model of the new resource's response data.
+     * @return DataModel Model of the new resource's response data.
      */
     public function create(
         string $accountId,
         ?DataModel $model = null,
         ?array $data = null,
         ?IncludesBuilder $includes = null
-    ): DataModel|DataTransferObject {
+    ): DataModel {
         $this->rejectMissing('create');
         if (!is_null($model)) {
             $data = $model->getContent();
@@ -189,7 +188,7 @@ class AccountingResource extends BaseResource
      * @param  int $resourceId Id of the resource to update
      * @param  ?DataModel $model (Optional) The model to update
      * @param  array $data (Optional) The data to update the model with
-     * @return DataModel|DataTransferObject Model of the updated resource's response data.
+     * @return DataModel Model of the updated resource's response data.
      */
     public function update(
         string $accountId,
@@ -197,7 +196,7 @@ class AccountingResource extends BaseResource
         ?DataModel $model = null,
         ?array $data = null,
         ?IncludesBuilder $includes = null
-    ): DataModel|DataTransferObject {
+    ): DataModel {
         $this->rejectMissing('update');
         if (!is_null($model)) {
             $data = $model->getContent();
@@ -216,9 +215,9 @@ class AccountingResource extends BaseResource
      *
      * @param  string $accountId The alpha-numeric account id
      * @param  int $resourceId Id of the resource to delete
-     * @return DataModel|DataTransferObject Null for some resources or the Model of the deleted resource.
+     * @return DataModel Null for some resources or the Model of the deleted resource.
      */
-    public function delete(string $accountId, int $resourceId): DataModel|DataTransferObject|null
+    public function delete(string $accountId, int $resourceId): DataModel|null
     {
         $this->rejectMissing('delete');
         if ($this->deleteViaUpdate) {
