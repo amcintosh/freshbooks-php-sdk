@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.0
+
 - *Partial Breaking change*: Removing `spatie/data-transfer-object` usage.
   This converts the data models to handle requests and responses without Spatie,
   which is no longer in development. This is a partial breaking change, as the
