@@ -15,11 +15,13 @@ use amcintosh\FreshBooks\Model\Client;
  */
 class ClientList extends AccountingList
 {
+    public const RESPONSE_FIELD = 'clients';
+
     public array $clients;
 
     public function __construct(array $data = [])
     {
         parent::__construct($data);
-        $this->clients = $this->constructList($data['clients'], Client::class);
+        $this->clients = $this->constructList($data[self::RESPONSE_FIELD], Client::class);
     }
 }
