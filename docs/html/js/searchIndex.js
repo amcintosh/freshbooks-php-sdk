@@ -1066,6 +1066,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/amcintosh-FreshBooks-Model-ClientList.html#method___construct"
         },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\ClientList\u003A\u003ARESPONSE_FIELD",
+            "name": "RESPONSE_FIELD",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-ClientList.html#constant_RESPONSE_FIELD"
+        },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\ClientList\u003A\u003A\u0024clients",
             "name": "clients",
             "summary": "",
@@ -2316,6 +2321,11 @@ Search.appendIndex(
             "summary": "List\u0020Meta\u0020object\u0020for\u0020pagination\u0020details\u0020in\u0020project\u002Dlike\u0020responses.",
             "url": "classes/amcintosh-FreshBooks-Model-ListMeta.html"
         },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\ListMeta\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-ListMeta.html#method___construct"
+        },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\ListMeta\u003A\u003A\u0024page",
             "name": "page",
             "summary": "",
@@ -2661,6 +2671,11 @@ Search.appendIndex(
             "summary": "ProjectGroups\u0020contain\u0020of\u0020the\u0020members\u0020and\u0020pending\u0020invitations\u0020to\u0020become\u0020a\u0020member\u0020of\u0020a\u0020project.",
             "url": "classes/amcintosh-FreshBooks-Model-ProjectGroup.html"
         },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\ProjectGroup\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-ProjectGroup.html#method___construct"
+        },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\ProjectGroup\u003A\u003A\u0024id",
             "name": "id",
             "summary": "",
@@ -2680,6 +2695,11 @@ Search.appendIndex(
             "name": "ProjectGroupInvitation",
             "summary": "Invitation\u0020to\u0020join\u0020a\u0020project.",
             "url": "classes/amcintosh-FreshBooks-Model-ProjectGroupInvitation.html"
+        },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\ProjectGroupInvitation\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-ProjectGroupInvitation.html#method___construct"
         },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\ProjectGroupInvitation\u003A\u003A\u0024id",
             "name": "id",
@@ -2705,6 +2725,11 @@ Search.appendIndex(
             "name": "ProjectGroupMember",
             "summary": "Member\u0020of\u0020a\u0020project.",
             "url": "classes/amcintosh-FreshBooks-Model-ProjectGroupMember.html"
+        },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\ProjectGroupMember\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-ProjectGroupMember.html#method___construct"
         },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\ProjectGroupMember\u003A\u003A\u0024id",
             "name": "id",
@@ -2895,6 +2920,11 @@ Search.appendIndex(
             "name": "TaskList",
             "summary": "Results\u0020of\u0020tasks\u0020list\u0020call\u0020containing\u0020list\u0020of\u0020tasks\u0020and\u0020pagination\u0020data.",
             "url": "classes/amcintosh-FreshBooks-Model-TaskList.html"
+        },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\TaskList\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-TaskList.html#method___construct"
         },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\TaskList\u003A\u003ARESPONSE_FIELD",
             "name": "RESPONSE_FIELD",
