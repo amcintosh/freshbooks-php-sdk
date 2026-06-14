@@ -486,31 +486,6 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/amcintosh-FreshBooks-Model-AccountingList.html#method___construct"
         },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\AccountingListLegacy",
-            "name": "AccountingListLegacy",
-            "summary": "Parent\u0020class\u0020for\u0020list\u0020results\u0020on\u0020accounting\u0020endpoints\u0020to\u0020share\u0020pagination\u0020details.",
-            "url": "classes/amcintosh-FreshBooks-Model-AccountingListLegacy.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\AccountingListLegacy\u003A\u003A\u0024pages",
-            "name": "pages",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-AccountingListLegacy.html#property_pages"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\AccountingListLegacy\u003A\u003A\u0024page",
-            "name": "page",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-AccountingListLegacy.html#property_page"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\AccountingListLegacy\u003A\u003A\u0024perPage",
-            "name": "perPage",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-AccountingListLegacy.html#property_perPage"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\AccountingListLegacy\u003A\u003A\u0024total",
-            "name": "total",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-AccountingListLegacy.html#property_total"
-        },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\AuthorizationToken",
             "name": "AuthorizationToken",
             "summary": "Authorization\u0020data\u0020including\u0020the\u0020OAuth\u0020bearer\u0020token,\u0020expiry,\u0020and\u0020refresh\u0020token.",
@@ -750,131 +725,6 @@ Search.appendIndex(
             "name": "callbacks",
             "summary": "",
             "url": "classes/amcintosh-FreshBooks-Model-CallbackList.html#property_callbacks"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\AccountingDateTimeImmutableCaster",
-            "name": "AccountingDateTimeImmutableCaster",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-AccountingDateTimeImmutableCaster.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\AccountingDateTimeImmutableCaster\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-AccountingDateTimeImmutableCaster.html#method___construct"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\AccountingDateTimeImmutableCaster\u003A\u003Acast\u0028\u0029",
-            "name": "cast",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-AccountingDateTimeImmutableCaster.html#method_cast"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\AccountingDateTimeImmutableCaster\u003A\u003ATIMEZONE",
-            "name": "TIMEZONE",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-AccountingDateTimeImmutableCaster.html#constant_TIMEZONE"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\AccountingDateTimeImmutableCaster\u003A\u003AFORMAT",
-            "name": "FORMAT",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-AccountingDateTimeImmutableCaster.html#constant_FORMAT"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\AccountingDateTimeImmutableCaster\u003A\u003A\u0024types",
-            "name": "types",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-AccountingDateTimeImmutableCaster.html#property_types"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\AccountingDateTimeImmutableCaster\u003A\u003A\u0024isUtc",
-            "name": "isUtc",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-AccountingDateTimeImmutableCaster.html#property_isUtc"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\DateCaster",
-            "name": "DateCaster",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-DateCaster.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\DateCaster\u003A\u003Acast\u0028\u0029",
-            "name": "cast",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-DateCaster.html#method_cast"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\DateCaster\u003A\u003AFORMAT",
-            "name": "FORMAT",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-DateCaster.html#constant_FORMAT"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\DecimalCaster",
-            "name": "DecimalCaster",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-DecimalCaster.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\DecimalCaster\u003A\u003Acast\u0028\u0029",
-            "name": "cast",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-DecimalCaster.html#method_cast"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\ISODateTimeImmutableCaster",
-            "name": "ISODateTimeImmutableCaster",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-ISODateTimeImmutableCaster.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\ISODateTimeImmutableCaster\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-ISODateTimeImmutableCaster.html#method___construct"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\ISODateTimeImmutableCaster\u003A\u003Acast\u0028\u0029",
-            "name": "cast",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-ISODateTimeImmutableCaster.html#method_cast"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\ISODateTimeImmutableCaster\u003A\u003AFORMAT",
-            "name": "FORMAT",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-ISODateTimeImmutableCaster.html#constant_FORMAT"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\ISODateTimeImmutableCaster\u003A\u003AFORMAT_NO_DESIGNATOR",
-            "name": "FORMAT_NO_DESIGNATOR",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-ISODateTimeImmutableCaster.html#constant_FORMAT_NO_DESIGNATOR"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\ISODateTimeImmutableCaster\u003A\u003A\u0024types",
-            "name": "types",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-ISODateTimeImmutableCaster.html#property_types"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\ISODateTimeImmutableCaster\u003A\u003A\u0024includeTimeZoneDesignator",
-            "name": "includeTimeZoneDesignator",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-ISODateTimeImmutableCaster.html#property_includeTimeZoneDesignator"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\MoneyCaster",
-            "name": "MoneyCaster",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-MoneyCaster.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\MoneyCaster\u003A\u003Acast\u0028\u0029",
-            "name": "cast",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-MoneyCaster.html#method_cast"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\TimestampDateTimeImmutableCaster",
-            "name": "TimestampDateTimeImmutableCaster",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-TimestampDateTimeImmutableCaster.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\TimestampDateTimeImmutableCaster\u003A\u003A__construct\u0028\u0029",
-            "name": "__construct",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-TimestampDateTimeImmutableCaster.html#method___construct"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\TimestampDateTimeImmutableCaster\u003A\u003Acast\u0028\u0029",
-            "name": "cast",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-TimestampDateTimeImmutableCaster.html#method_cast"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster\\TimestampDateTimeImmutableCaster\u003A\u003A\u0024types",
-            "name": "types",
-            "summary": "",
-            "url": "classes/amcintosh-FreshBooks-Model-Caster-TimestampDateTimeImmutableCaster.html#property_types"
         },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\Client",
             "name": "Client",
@@ -2536,6 +2386,11 @@ Search.appendIndex(
             "summary": "Results\u0020of\u0020Payments\u0020list\u0020call\u0020containing\u0020list\u0020of\u0020payments\u0020and\u0020pagination\u0020data.",
             "url": "classes/amcintosh-FreshBooks-Model-PaymentList.html"
         },                {
+            "fqsen": "\\amcintosh\\FreshBooks\\Model\\PaymentList\u003A\u003A__construct\u0028\u0029",
+            "name": "__construct",
+            "summary": "",
+            "url": "classes/amcintosh-FreshBooks-Model-PaymentList.html#method___construct"
+        },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Model\\PaymentList\u003A\u003ARESPONSE_FIELD",
             "name": "RESPONSE_FIELD",
             "summary": "",
@@ -3515,11 +3370,6 @@ Search.appendIndex(
             "name": "Model",
             "summary": "",
             "url": "namespaces/amcintosh-freshbooks-model.html"
-        },                {
-            "fqsen": "\\amcintosh\\FreshBooks\\Model\\Caster",
-            "name": "Caster",
-            "summary": "",
-            "url": "namespaces/amcintosh-freshbooks-model-caster.html"
         },                {
             "fqsen": "\\amcintosh\\FreshBooks\\Resource",
             "name": "Resource",
