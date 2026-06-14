@@ -22,6 +22,6 @@ class ProjectList extends ProjectLikeList
     public function __construct(array $data = [])
     {
         parent::__construct($data);
-        $this->projects = $this->constructList($data[ProjectList::RESPONSE_FIELD], Project::class);
+        $this->projects = $this->constructList($data[self::RESPONSE_FIELD], Project::class);
     }
 }

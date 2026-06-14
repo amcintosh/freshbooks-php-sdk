@@ -4,11 +4,6 @@ declare(strict_types=1);
 
 namespace amcintosh\FreshBooks\Model;
 
-use Spatie\DataTransferObject\Attributes\CastWith;
-use Spatie\DataTransferObject\Attributes\MapFrom;
-use Spatie\DataTransferObject\Caster;
-use Spatie\DataTransferObject\Casters\ArrayCaster;
-use Spatie\DataTransferObject\DataTransferObject;
 use amcintosh\FreshBooks\Model\ProjectGroupInvitation;
 use amcintosh\FreshBooks\Model\ProjectGroupMember;
 
@@ -18,17 +13,29 @@ use amcintosh\FreshBooks\Model\ProjectGroupMember;
  * @package amcintosh\FreshBooks\Model
  * @link https://www.freshbooks.com/api/project
  */
-class ProjectGroup extends DataTransferObject
+class ProjectGroup
 {
     /**
      * @var int The unique identifier of this project group within this business.
      */
     public ?int $id;
 
-    #[CastWith(ArrayCaster::class, itemType: ProjectGroupMember::class)]
     public array $members;
 
-    #[CastWith(ArrayCaster::class, itemType: ProjectGroupInvitation::class)]
-    #[MapFrom('pending_invitations')]
     public array $pendingInvitations;
+
+    public function __construct(array $data = [])
+    {
+        $this->id = $data['id'] ?? null;
+        if (isset($data['members'])) {
+            $this->members = array_map(function ($memberData) {
+                return new ProjectGroupMember($memberData);
+            }, $data['members']);
+        }
+        if (isset($data['pending_invitations'])) {
+            $this->pendingInvitations = array_map(function ($invitationData) {
+                return new ProjectGroupInvitation($invitationData);
+            }, $data['pending_invitations']);
+        }
+    }
 }
