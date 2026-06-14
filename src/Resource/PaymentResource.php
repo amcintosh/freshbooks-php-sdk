@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace amcintosh\FreshBooks\Resource;
 
 use Http\Client\HttpClient;
-use Spatie\DataTransferObject\DataTransferObject;
 use amcintosh\FreshBooks\Exception\FreshBooksException;
 use amcintosh\FreshBooks\Model\DataModel;
 
@@ -120,9 +119,9 @@ class PaymentResource extends BaseResource
      * Get the default settings for an account resource.
      *
      * @param  string $accountId The alpha-numeric account id
-     * @return DataModel|DataTransferObject The result model with the default data
+     * @return DataModel The result model with the default data
      */
-    public function defaults(string $accountId): DataModel|DataTransferObject
+    public function defaults(string $accountId): DataModel
     {
         $url = $this->getUrl($accountId);
         $result = $this->makeRequest(self::GET, $url);
@@ -134,9 +133,9 @@ class PaymentResource extends BaseResource
      *
      * @param  string $accountId The alpha-numeric account id
      * @param  int $resourceId Id of the resource to return
-     * @return DataModel|DataTransferObject The result model
+     * @return DataModel The result model
      */
-    public function get(string $accountId, int $resourceId): DataModel|DataTransferObject
+    public function get(string $accountId, int $resourceId): DataModel
     {
         $url = $this->getUrl($accountId, $resourceId);
         $result = $this->makeRequest(self::GET, $url);
@@ -149,14 +148,14 @@ class PaymentResource extends BaseResource
      * @param  string $accountId The alpha-numeric account id
      * @param  DataModel $model (Optional) The model to create
      * @param  array $data (Optional) The data to create the model with
-     * @return DataModel|DataTransferObject Model of the new resource's response data.
+     * @return DataModel Model of the new resource's response data.
      */
     public function create(
         string $accountId,
         int $resourceId,
         ?DataModel $model = null,
         ?array $data = null
-    ): DataModel|DataTransferObject {
+    ): DataModel {
         if (!is_null($model)) {
             $data = $model->getContent();
         }

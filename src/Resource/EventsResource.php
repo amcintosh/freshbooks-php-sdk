@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace amcintosh\FreshBooks\Resource;
 
-use Spatie\DataTransferObject\DataTransferObject;
 use amcintosh\FreshBooks\Exception\FreshBooksException;
 use amcintosh\FreshBooks\Model\DataModel;
-use amcintosh\FreshBooks\Model\DataModelList;
 
 /**
  * Resource for calls to /events endpoints.
@@ -59,9 +57,9 @@ class EventsResource extends AccountingResource
      *
      * @param  string $accountId The alpha-numeric account id
      * @param  int $resourceId Id of the resource to update
-     * @return DataModel|DataTransferObject Model of the updated resource's response data.
+     * @return DataModel Model of the updated resource's response data.
      */
-    public function resendVerification(string $accountId, int $resourceId): DataModel|DataTransferObject
+    public function resendVerification(string $accountId, int $resourceId): DataModel
     {
         $data = array($this->singleModel::RESPONSE_FIELD => array("resend" => true));
         $result = $this->makeRequest(self::PUT, $this->getUrl($accountId, $resourceId), $data);
@@ -74,13 +72,13 @@ class EventsResource extends AccountingResource
      * @param  string $accountId The alpha-numeric account id
      * @param  int $resourceId Id of the resource to update
      * @param  string The string verifier received by the webhook callback URI
-     * @return DataModel|DataTransferObject Model of the updated resource's response data.
+     * @return DataModel Model of the updated resource's response data.
      */
     public function verify(
         string $accountId,
         int $resourceId,
         string $verifier,
-    ): DataModel|DataTransferObject {
+    ): DataModel {
         $data = array($this->singleModel::RESPONSE_FIELD => array("verifier" => $verifier));
         $result = $this->makeRequest(self::PUT, $this->getUrl($accountId, $resourceId), $data);
         return new $this->singleModel($result[$this->singleModel::RESPONSE_FIELD]);
