@@ -105,7 +105,7 @@ class Invoice implements DataModel
     /**
      * @var DateTimeImmutable The date/time the invoice was created.
      *
-     * _Note:_ The API returns this data in "US/Eastern", but it is converted here to UTC.
+     * _Note:_ The API returns this data in "America/New_York", but it is converted here to UTC.
      */
     public ?DateTimeImmutable $createdAt = null;
 

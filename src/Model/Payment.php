@@ -110,7 +110,7 @@ class Payment implements DataModel
     /**
      * @var DateTimeImmutable The time of last modification.
      *
-     * _Note:_ The API returns this data in "US/Eastern", but it is converted here to UTC.
+     * _Note:_ The API returns this data in "America/New_York", but it is converted here to UTC.
      */
     public ?DateTimeImmutable $updated;
 

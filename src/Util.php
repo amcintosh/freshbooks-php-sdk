@@ -17,7 +17,7 @@ use amcintosh\FreshBooks\Model\DataModel;
  */
 class Util
 {
-    private const ACCOUNTING_TIMEZONE = 'US/Eastern';
+    private const ACCOUNTING_TIMEZONE = 'America/New_York';
     private const ACCOUNTING_FORMAT = 'Y-m-d H:i:s';
     private const PROJECT_FORMAT = 'Y-m-d\TH:i:s\Z';
     private const PROJECT_FORMAT_NO_DESIGNATOR = 'Y-m-d\TH:i:s';
@@ -35,7 +35,7 @@ class Util
 
     /**
      * Get a datetime zoned to UTC from an accounting endpoint date string.
-     * The accounting service stores almost all dates in the US/Eastern timezone.
+     * The accounting service stores almost all dates in the America/New_York timezone.
      *
      * @param string|mixed $value An accounting datetime string. eg. 2021-01-08 20:39:52
      * @param bool $isUtc Whether the input value is in UTC or in the accounting timezone.
