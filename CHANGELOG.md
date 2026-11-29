@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Support for PHP 8.6
+
 ## 1.0.0
 
 - *Partial Breaking change*: Removing `spatie/data-transfer-object` usage.
