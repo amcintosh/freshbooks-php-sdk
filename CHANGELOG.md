@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.1.0
+
 - Support for PHP 8.6
 - Fix accounting dates on systems without the legacy `US/Eastern` time zone name
   (Debian 13, Ubuntu 24.04)
